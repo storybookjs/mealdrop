@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '../../../.storybook/preview';
 import { expect } from 'storybook/test'
 import styled from 'styled-components'
 
@@ -18,7 +18,7 @@ const DemoSlide = styled.div`
 const makeSlides = (count: number) =>
   Array.from({ length: count }).map((_, index) => <DemoSlide key={index}>{index + 1}</DemoSlide>)
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Carousel',
   component: Carousel,
   args: {
@@ -29,15 +29,12 @@ const meta = {
     layout: 'padded',
   },
   tags: ['autodocs'],
-} satisfies Meta<typeof Carousel>
-export default meta
+})
 
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()
 
 // Few enough items to fit at once: neither arrow is shown.
-export const AllItemsVisible: Story = {
+export const AllItemsVisible = meta.story({
   args: {
     children: makeSlides(2),
   },
@@ -45,4 +42,4 @@ export const AllItemsVisible: Story = {
     await expect(canvas.queryByRole('button', { name: 'Previous' })).not.toBeInTheDocument()
     await expect(canvas.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument()
   },
-}
+})

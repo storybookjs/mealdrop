@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '../../../.storybook/preview';
 import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
 import { Body, Button, Modal } from '@droppy-ui/design-system'
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Modal',
   component: Modal,
   parameters: {
@@ -57,15 +57,12 @@ const meta = {
       </>
     )
   },
-} satisfies Meta<typeof Modal>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
+export const Desktop = meta.story()
 
-export const Desktop: Story = {}
-
-export const Mobile: Story = {
+export const Mobile = meta.story({
   globals: {
     viewport: { value: 'iphonex', isRotated: false },
   },
-}
+})

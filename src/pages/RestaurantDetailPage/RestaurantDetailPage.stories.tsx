@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '../../../.storybook/preview';
 import { http, HttpResponse, delay } from 'msw'
 import { expect, mocked } from 'storybook/test'
 
@@ -10,7 +10,7 @@ import { withDeeplink } from '../../../.storybook/withDeeplink'
 import { RestaurantDetailPage } from './RestaurantDetailPage'
 import { getCurrency } from '../../helpers/getCurrency'
 
-const meta = {
+const meta = preview.meta({
   title: 'Pages/RestaurantDetailPage',
   component: RestaurantDetailPage,
   decorators: [withDeeplink],
@@ -36,43 +36,40 @@ const meta = {
       </>
     )
   },
-} satisfies Meta<typeof RestaurantDetailPage>
-export default meta
+})
 
-type Story = StoryObj<typeof meta>
-
-export const Success = {
+export const Success = meta.story({
   play: async ({ canvas }) => {
     const item = await canvas.findByText(/Burger Kingdom/i)
     await expect(item).toBeInTheDocument()
   },
-} satisfies Story
+})
 
-export const WithModalOpen: Story = {
-  ...Success,
+export const WithModalOpen = meta.story({
+  ...Success.input,
   play: async (context) => {
     await Success.play(context)
     const item = await context.canvas.findByText(/Cheeseburger/i)
     await context.userEvent.click(item)
     await expect(context.canvas.getByTestId('modal')).toBeInTheDocument()
   },
-}
+})
 
-export const WithItemsInTheCart: Story = {
+export const WithItemsInTheCart = meta.story({
   parameters: {
     store: {
       initialState: { cart: { items: cartItems } },
     },
   },
-}
-export const WithItemsInTheCartDollarCurrency: Story = {
-  ...WithItemsInTheCart,
+})
+export const WithItemsInTheCartDollarCurrency = meta.story({
+  ...WithItemsInTheCart.input,
   beforeEach: async () => {
     mocked(getCurrency).mockReturnValue('USD')
   },
-}
+})
 
-export const Loading: Story = {
+export const Loading = meta.story({
   parameters: {
     design: {
       type: 'figma',
@@ -93,9 +90,9 @@ export const Loading: Story = {
     const item = await canvas.findByRole('status')
     await expect(item).toBeInTheDocument()
   },
-}
+})
 
-export const NotFound: Story = {
+export const NotFound = meta.story({
   parameters: {
     design: {
       type: 'figma',
@@ -113,9 +110,9 @@ export const NotFound: Story = {
     const item = await canvas.findByText(/We can't find this page/i)
     await expect(item).toBeInTheDocument()
   },
-}
+})
 
-export const Error: Story = {
+export const Error = meta.story({
   parameters: {
     design: {
       type: 'figma',
@@ -135,4 +132,4 @@ export const Error: Story = {
       await expect(item).toBeInTheDocument()
     })
   },
-}
+})

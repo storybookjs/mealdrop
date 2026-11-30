@@ -1,10 +1,9 @@
-import type { Preview } from '@storybook/react-vite'
 import { INITIAL_VIEWPORTS } from 'storybook/viewport'
 import { userEvent } from '@testing-library/user-event'
 import { setupWorker } from 'msw/browser'
 import { mswLoader } from 'msw-storybook-addon/csf3'
 import { DocsContainer, DocsContainerProps } from '@storybook/addon-docs/blocks'
-import { Decorator } from '@storybook/react-vite'
+import { Decorator, definePreview } from '@storybook/react-vite'
 import { configureStore } from '@reduxjs/toolkit'
 import { Provider as StoreProvider } from 'react-redux'
 import { BrowserRouter } from 'react-router-dom'
@@ -17,6 +16,9 @@ import { rootReducer } from '../src/app-state'
 import { breakpoints, viewports } from '../src/styles/breakpoints'
 import { GlobalStyle } from '../src/styles/GlobalStyle'
 import { sb } from 'storybook/test'
+import addonA11y from '@storybook/addon-a11y'
+import addonDocs from '@storybook/addon-docs'
+import * as mswStorybookAddon from 'msw-storybook-addon/preview'
 
 sb.mock('../src/helpers/getCurrency.ts', { spy: true })
 
@@ -155,7 +157,12 @@ const breakpointViewports = Object.keys(breakpoints).reduce((acc, key) => {
   return acc
 }, {} as any)
 
-const preview: Preview = {
+declare module 'storybook/internal/csf' {
+  interface StoryContext {
+    userEvent: ReturnType<typeof userEvent.setup>
+  }
+}
+export default definePreview({
   initialGlobals: {
     viewport: { value: 'responsive' },
     theme: 'light',
@@ -208,11 +215,5 @@ const preview: Preview = {
   },
   decorators: [withRouter, withTheme, withStore],
   loaders: [mswPreviewLoader, demoModeLoader],
-}
-
-declare module 'storybook/internal/csf' {
-  interface StoryContext {
-    userEvent: ReturnType<typeof userEvent.setup>
-  }
-}
-export default preview
+  addons: [addonA11y(), addonDocs(), mswStorybookAddon],
+})
