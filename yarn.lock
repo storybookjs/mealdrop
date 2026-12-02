@@ -1807,9 +1807,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/vite-plugin@npm:^0.2.0":
-  version: 0.2.0
-  resolution: "@storybook/vite-plugin@npm:0.2.0"
+"@storybook/vite-plugin@npm:^0.3.0":
+  version: 0.3.0
+  resolution: "@storybook/vite-plugin@npm:0.3.0"
   dependencies:
     pathe: "npm:^1.1.2"
     polka: "npm:^1.0.0-next.28"
@@ -1826,7 +1826,7 @@ __metadata:
       optional: true
     next:
       optional: true
-  checksum: 10c0/4934d6622aa3337925fb9bcea5dd4d26e974d69341738d47462b6b99c719fe6fde092f7f818969962c483da70ca34efd0d905f46e8fe34c45f177ac6477f5924
+  checksum: 10c0/4ba299dc4c344643d2aa503586046e71eed8a68b88f4f0221a0dee31ba29efa43a0f5ded3545f3461d9d37236be0523105e85d5b3dec64e388193195f1304dc7
   languageName: node
   linkType: hard
 
@@ -2751,7 +2751,7 @@ __metadata:
     "@storybook/addon-mcp": "npm:11.0.0"
     "@storybook/addon-vitest": "npm:11.0.0"
     "@storybook/react-vite": "npm:11.0.0"
-    "@storybook/vite-plugin": "npm:^0.2.0"
+    "@storybook/vite-plugin": "npm:^0.3.0"
     "@testing-library/dom": "npm:^10.4.1"
     "@testing-library/react": "npm:^16.3.2"
     "@testing-library/user-event": "npm:^14.6.7"
@@ -2763,6 +2763,7 @@ __metadata:
     "@types/stylis": "npm:^4.2.7"
     "@types/testing-library__jest-dom": "npm:^6.0.0"
     "@vitejs/devtools": "npm:^0.8.3"
+    "@vitejs/devtools-kit": "npm:0.8.3"
     "@vitejs/plugin-react": "npm:^6.1.1"
     "@vitest/browser-playwright": "npm:^4.1.11"
     "@vitest/coverage-v8": "npm:^4.1.11"
