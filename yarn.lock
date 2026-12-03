@@ -2713,9 +2713,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@storybook/experimental-devtools@https://pkg.pr.new/storybookjs/storybook-devtools/@storybook/experimental-devtools@main":
+"@storybook/experimental-devtools@https://pkg.pr.new/storybookjs/storybook-devtools/@storybook/experimental-devtools@a6a421e":
   version: 0.0.0
-  resolution: "@storybook/experimental-devtools@https://pkg.pr.new/storybookjs/storybook-devtools/@storybook/experimental-devtools@main"
+  resolution: "@storybook/experimental-devtools@https://pkg.pr.new/storybookjs/storybook-devtools/@storybook/experimental-devtools@a6a421e"
   dependencies:
     "@devframes/hub": "npm:^1.1.0"
     "@devframes/hub-ui": "npm:^1.1.0"
@@ -4941,7 +4941,7 @@ __metadata:
     "@storybook/addon-docs": "npm:^10.6.0"
     "@storybook/addon-mcp": "npm:^10.6.0"
     "@storybook/addon-vitest": "npm:^10.6.0"
-    "@storybook/experimental-devtools": "https://pkg.pr.new/storybookjs/storybook-devtools/@storybook/experimental-devtools@main"
+    "@storybook/experimental-devtools": "https://pkg.pr.new/storybookjs/storybook-devtools/@storybook/experimental-devtools@a6a421e"
     "@storybook/react-vite": "npm:^10.6.0"
     "@storybook/test-runner": "npm:^0.24.5"
     "@testing-library/dom": "npm:^10.4.1"
