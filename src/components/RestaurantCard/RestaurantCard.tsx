@@ -34,7 +34,7 @@ const Container = styled.div(
 
 const StyledContent = styled.div(
   ({ theme: { color } }) => css`
-    padding: 24px;
+    padding: 16px;
     background: ${color.cardBackground};
     border-radius: 0px 0px 8px 8px;
   `
@@ -86,7 +86,7 @@ const ImageContainer = styled.div`
   display: flex;
 `
 const RestaurantImage = styled.img<{ $isClosed: boolean }>`
-  height: 200px;
+  height: 160px;
   width: 100%;
   border-radius: 8px 8px 0px 0px;
   object-fit: cover;
