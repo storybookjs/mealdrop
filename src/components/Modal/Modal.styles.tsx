@@ -50,7 +50,7 @@ export const ModalContent = styled.div(
     border-top-right-radius: ${borderRadius.m};
     position: fixed;
     z-index: 99;
-    top: 50%;
+    top: 35%;
     right: 0;
     bottom: 0;
     left: 0;
