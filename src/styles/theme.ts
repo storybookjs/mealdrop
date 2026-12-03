@@ -41,7 +41,7 @@ const baseColors = {
     dark6: '#202020',
   },
   green: {
-    base: '#E5F8BC',
+    base: '#EAF59C',
     light1: '#E8F9C3',
     light2: '#EAF9C9',
     light3: '#EDFAD0',
