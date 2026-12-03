@@ -76,7 +76,7 @@
     "@storybook/addon-docs": "^10.6.0",
     "@storybook/addon-mcp": "^10.6.0",
     "@storybook/addon-vitest": "^10.6.0",
-    "@storybook/experimental-devtools": "https://pkg.pr.new/storybookjs/storybook-devtools/@storybook/experimental-devtools@main",
+    "@storybook/experimental-devtools": "https://pkg.pr.new/storybookjs/storybook-devtools/@storybook/experimental-devtools@a6a421e",
     "@storybook/react-vite": "^10.6.0",
     "@storybook/test-runner": "^0.24.5",
     "@testing-library/dom": "^10.4.1",
