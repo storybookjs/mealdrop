@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import preview from '#.storybook/preview'
 import { useEffect, useState } from 'react'
 import { fn } from 'storybook/test'
 
 import { Body, Button, Sidebar } from '@droppy-ui/design-system'
 
-const meta = {
+const meta = preview.meta({
   title: 'Components/Sidebar',
   component: Sidebar,
   parameters: {
     // This makes it so that the sidebar is loaded inside of an iframe in docs mode.
     // If it's not rendered in an iframe, the sidebar is going to open on top of Storybook itself!
-    docs: { inlineStories: false, iframeHeight: 600 },
+    docs: { story: { inline: false, iframeHeight: '600px' } },
     design: {
       type: 'figma',
       url: 'https://www.figma.com/file/3Q1HTCalD0lJnNvcMoEw1x/Mealdrop?type=design&node-id=1714-3811&mode=design&t=zmyrZnTzOLfLqBwr-4',
@@ -51,15 +51,12 @@ const meta = {
       </>
     )
   },
-} satisfies Meta<typeof Sidebar>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
+export const Desktop = meta.story()
 
-export const Desktop: Story = {}
-
-export const Mobile: Story = {
+export const Mobile = meta.story({
   globals: {
     viewport: { value: 'iphonex', isRotated: false },
   },
-}
+})

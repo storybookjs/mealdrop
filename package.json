@@ -103,5 +103,14 @@
   "packageManager": "yarn@4.18.0",
   "msw": {
     "workerDirectory": "public"
+  },
+  "imports": {
+    "#*": [
+      "./*",
+      "./*.ts",
+      "./*.tsx",
+      "./*.js",
+      "./*.jsx"
+    ]
   }
 }
